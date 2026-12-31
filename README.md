@@ -18,3 +18,8 @@ Online services, all free and without keys. Each receives only what is listed:
 - OpenFreeMap: map tiles
 
 Map and hotel data © OpenStreetMap contributors.
+
+## Hosted version
+
+`npm run deploy` publishes a browser-only build to GitHub Pages. It has no server: each visitor's stays are kept in
+their own browser, and the lookups above are made directly from it. `data/` is never published.

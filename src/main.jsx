@@ -9,7 +9,7 @@ import StayForm from './StayForm.jsx';
 import Detail from './Detail.jsx';
 import Year from './Year.jsx';
 import { Windows } from './bits.jsx';
-import { api } from './api.js';
+import { api, HOSTED } from './api.js';
 import { addDays, fmtDate, fmtRange, localToday } from '../lib/dates.js';
 import { byDate, headline, nights, status, toICS, trips } from '../lib/stays.js';
 import samples from '../lib/samples.json';
@@ -134,6 +134,7 @@ function List({ stays, now, onOpen }) {
       {ahead.map((t) => <Trip key={t.id} t={t} now={now} onOpen={onOpen} />)}
       {past.length > 0 && <h2 className="section">Past stays</h2>}
       {past.map((t) => <Trip key={t.id} t={t} now={now} onOpen={onOpen} past />)}
+      {HOSTED && <p className="note">Your stays are saved only in this browser. Clearing its data erases them.</p>}
       <p className="note"><button className="link" onClick={() => download('nightly.ics', toICS(stays))}>Export all stays to your calendar</button></p>
     </>
   );
